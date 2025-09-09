@@ -1,9 +1,18 @@
-import { ApplicationConfig, provideZoneChangeDetection } from '@angular/core';
-import { provideRouter } from '@angular/router';
+/**
+ * @file app.config.ts
+ * @description Arquivo central de configuração para a aplicação Angular.
+ * É aqui que registramos os 'providers' globais, como o HttpClient,
+ * que são necessários para o funcionamento da aplicação.
+ */
 
-import { routes } from './app.routes';
-import { provideClientHydration, withEventReplay } from '@angular/platform-browser';
+import { ApplicationConfig } from '@angular/core';
+import { provideHttpClient } from '@angular/common/http';
 
 export const appConfig: ApplicationConfig = {
-  providers: [provideZoneChangeDetection({ eventCoalescing: true }), provideRouter(routes), provideClientHydration(withEventReplay())]
+  providers: [
+    // provideHttpClient() torna o serviço HttpClient disponível para
+    // injeção de dependência em toda a aplicação.
+    provideHttpClient()
+  ]
 };
+

@@ -1,0 +1,34 @@
+<section class="form-section">
+  <h2>{{ modoEdicao ? 'Editar Paciente' : 'Cadastrar Novo Paciente' }}</h2>
+  <form [formGroup]="pacienteForm" (ngSubmit)="onSubmit()">
+    <div class="form-group">
+      <label for="nome">Nome Completo</label>
+      <input id="nome" type="text" formControlName="nome" placeholder="Digite o nome completo">
+    </div>
+    <div class="form-group">
+      <label for="cpf">CPF (apenas números)</label>
+      <input id="cpf" type="text" formControlName="cpf" placeholder="12345678901">
+    </div>
+    <div class="form-group">
+      <label for="email">E-mail</label>
+      <input id="email" type="email" formControlName="email" placeholder="exemplo@email.com">
+    </div>
+    <div class="form-group">
+      <label for="telefone">Telefone</label>
+      <input id="telefone" type="text" formControlName="telefone" placeholder="(99) 99999-9999">
+    </div>
+    <div class="form-group">
+      <label for="dataNascimento">Data de Nascimento</label>
+      <input id="dataNascimento" type="date" formControlName="dataNascimento">
+    </div>
+    <div class="form-actions">
+      <button type="submit" class="btn btn-save" [disabled]="pacienteForm.invalid">
+        {{ modoEdicao ? 'Salvar Alterações' : 'Cadastrar Paciente' }}
+      </button>
+      <button type="button" class="btn btn-clear" (click)="limparFormulario()" *ngIf="pacienteForm.dirty">
+        Limpar
+      </button>
+    </div>
+  </form>
+</section>
+
