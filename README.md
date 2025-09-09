@@ -1,4 +1,5 @@
 <img width="1503" height="743" alt="image" src="https://github.com/user-attachments/assets/9b42dd29-1759-43a0-b797-58fc96423ffe" />Changelog do Projeto - Consultório Odontológico
+Changelog do Projeto - Consultório Odontológico
 Este documento registra as principais alterações e marcos no desenvolvimento do projeto de gestão de pacientes.
 
 Backend - API de Pacientes (Spring Boot)
@@ -16,6 +17,9 @@ FEAT: Implementação da camada de serviço (PacienteService) para encapsular a 
 FEAT: Exposição dos endpoints REST na camada de controle (PacienteController), mapeando as operações CRUD para os verbos HTTP (GET, POST, PUT, DELETE).
 
 TEST: Validação completa da API REST de Pacientes via Insomnia. Todos os endpoints foram testados e confirmados como operacionais.
+
+09/09/2025
+FIX: Configuração do Cross-Origin Resource Sharing (CORS) no PacienteController para permitir requisições do frontend (http://localhost:4200), solucionando o bloqueio de comunicação entre as aplicações.
 
 Frontend - Interface de Gestão (Angular)
 09/09/2025
