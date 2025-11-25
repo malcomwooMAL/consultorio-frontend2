@@ -26,3 +26,18 @@ Este documento registra as principais alterações e marcos no desenvolvimento d
 - **FEAT**: Desenvolvimento da funcionalidade de listagem de pacientes, conectando o app.component ao PacienteService para buscar e exibir os dados em uma tabela.
 - **FEAT**: Criação de um componente reutilizável (paciente-form) para o formulário de cadastro e edição, utilizando ReactiveFormsModule para validação e gerenciamento dos dados.
 - **FIX**: Correção de erros de compilação relacionados à importação do PacienteFormComponent no app.component, ajustando o caminho de importação e garantindo a correta integração entre os componentes.
+
+### 24/02/2025
+- **FEAT**: Implementação do módulo de **Autenticação**:
+    - Serviço de Login e Logout com armazenamento de token JWT.
+    - Interceptor HTTP para anexar token Bearer e tratar erros 401/403.
+    - Guarda de Rotas (AuthGuard) para proteger acesso às páginas internas.
+- **FEAT**: Desenvolvimento do módulo de **Dentistas**:
+    - CRUD completo (Listagem, Cadastro, Edição, Exclusão) conectado à API.
+- **FEAT**: Desenvolvimento do módulo de **Consultas**:
+    - Tela de agendamento com seleção de paciente e dentista.
+    - Listagem de consultas agendadas.
+- **REFACTOR**: Reformulação da navegação do sistema:
+    - Implementação de roteamento (Angular Router) para todas as telas.
+    - Criação de Navbar responsiva com Bootstrap, visível apenas para usuários logados.
+- **FIX**: Atualização do modelo de Paciente para alinhar com o DTO do backend (renomeação de `telefone` para `telefoneWhatsapp` e inclusão de campos opcionais).

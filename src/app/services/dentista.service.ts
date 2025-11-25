@@ -14,7 +14,7 @@ export class DentistaService {
     return this.http.get<Dentista[]>(this.apiUrl);
   }
 
-  obterPorId(id: string): Observable<Dentista> {
+  buscarPorId(id: string): Observable<Dentista> {
     return this.http.get<Dentista>(`${this.apiUrl}/${id}`);
   }
 

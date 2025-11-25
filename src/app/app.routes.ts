@@ -13,7 +13,7 @@ export const routes: Routes = [
 
   {
     path: 'pacientes',
-    component: PacienteListComponent, // Assuming PacienteListComponent exists as per context, usually listing is handled differently or injected into app component previously, but standardizing here. Wait, checking context: user said "already has ... Paciente CRUD implemented (src/app/paciente-form, src/app/services/paciente.service, etc.)". I need to find the list component name.
+    component: PacienteListComponent,
     canActivate: [authGuard]
   },
   {

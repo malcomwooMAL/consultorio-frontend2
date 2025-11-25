@@ -69,7 +69,7 @@ export class DentistaFormComponent implements OnInit {
     const id = this.route.snapshot.paramMap.get('id');
     if (id) {
       this.isEditMode = true;
-      this.dentistaService.obterPorId(id).subscribe(dentista => {
+      this.dentistaService.buscarPorId(id).subscribe(dentista => {
         this.form.patchValue(dentista);
       });
     }
