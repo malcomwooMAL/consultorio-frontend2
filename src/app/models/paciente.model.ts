@@ -9,7 +9,11 @@ export interface Paciente {
   nome: string;
   cpf: string;
   email: string;
-  telefone: string;
+  telefoneWhatsapp: string;
   dataNascimento: string; // O tipo 'date' do HTML é tratado como string
-}
 
+  // Campos opcionais retornados pelo backend
+  dataUltimaConsulta?: string;
+  ultimoProcedimento?: string;
+  dataUltimoContato?: string;
+}
