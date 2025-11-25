@@ -1,38 +1,95 @@
-<img width="1503" height="743" alt="image" src="https://github.com/user-attachments/assets/9b42dd29-1759-43a0-b797-58fc96423ffe" />Changelog do Projeto - Consultório Odontológico
-Changelog do Projeto - Consultório Odontológico
-Este documento registra as principais alterações e marcos no desenvolvimento do projeto de gestão de pacientes.
+# Consultório Odontológico - Frontend
 
-Backend - API de Pacientes (Spring Boot)
-08/09/2025
-CHORE: Inicialização do projeto base utilizando o Spring Initializr, com as dependências Spring Web, Data JPA, PostgreSQL Driver e DevTools.
+Interface de gestão de pacientes desenvolvida para um consultório odontológico. Este projeto compõe a camada de **Frontend**, consumindo uma API REST desenvolvida em Spring Boot (backend gerenciado em repositório separado).
 
-CHORE: Configuração da conexão com o banco de dados PostgreSQL no arquivo application.properties.
+O sistema conta com controle de acesso (Autenticação JWT) e permite o gerenciamento completo de **Pacientes**, **Dentistas** e **Agendamento de Consultas**.
 
-FIX: Ajuste na configuração de autenticação do PostgreSQL (pg_hba.conf) para permitir conexão via senha (scram-sha-256), resolvendo falhas de autenticação em ambiente Linux.
+## 🚀 Tecnologias Utilizadas
 
-FEAT: Estruturação da camada de dados para a entidade Paciente, definindo a classe com seus atributos, utilizando UUID como chave primária e criando a interface PacienteRepository com JpaRepository.
+O projeto foi desenvolvido utilizando as seguintes tecnologias e bibliotecas:
 
-FEAT: Implementação da camada de serviço (PacienteService) para encapsular a lógica de negócio das operações de CRUD.
+- **[Angular 19](https://angular.io/)**: Framework principal para construção da interface.
+- **[TypeScript](https://www.typescriptlang.org/)**: Superset do JavaScript para tipagem estática.
+- **[RxJS](https://rxjs.dev/)**: Biblioteca para programação reativa.
+- **[Bootstrap 5](https://getbootstrap.com/)**: Framework CSS para estilização e responsividade (via CDN).
+- **[Angular CLI](https://angular.io/cli)**: Ferramenta de linha de comando para gerenciamento do projeto.
+- **HTML5 & CSS3**: Estruturação e estilização da interface.
 
-FEAT: Exposição dos endpoints REST na camada de controle (PacienteController), mapeando as operações CRUD para os verbos HTTP (GET, POST, PUT, DELETE).
+## ✨ Funcionalidades
 
-TEST: Validação completa da API REST de Pacientes via Insomnia. Todos os endpoints foram testados e confirmados como operacionais.
+- **Segurança**:
+  - Login com autenticação JWT.
+  - Proteção de rotas (Guards).
+  - Interceptação automática de requisições para anexar token.
+- **Gestão de Pacientes**: Cadastro completo, listagem, edição e exclusão.
+- **Gestão de Dentistas**: Cadastro, listagem e edição de profissionais.
+- **Agendamento de Consultas**: Marcação de consultas vinculando pacientes e dentistas, com visualização de agenda.
 
-09/09/2025
-FIX: Configuração do Cross-Origin Resource Sharing (CORS) no PacienteController para permitir requisições do frontend (http://localhost:4200), solucionando o bloqueio de comunicação entre as aplicações.
+## 📋 Pré-requisitos
 
-Frontend - Interface de Gestão (Angular)
-09/09/2025
-CHORE: Criação da estrutura inicial do projeto frontend com o Angular CLI, utilizando a arquitetura de componentes standalone.
+Antes de começar, certifique-se de ter instalado em sua máquina:
 
-CHORE: Limpeza do app.component padrão e aplicação de uma estrutura de layout e estilos CSS globais.
+- **[Node.js](https://nodejs.org/)** (Recomendado v18 ou superior)
+- **[NPM](https://www.npmjs.com/)** (Geralmente instalado junto com o Node.js)
+- **Backend API**: Os serviços de Autenticação (Porta 9000) e API de Recursos (Porta 8080) devem estar em execução.
 
-FEAT: Definição do modelo de dados Paciente no frontend (paciente.model.ts) para garantir a tipagem forte e a consistência com a API.
+## 🔧 Instalação
 
-FEAT: Implementação do PacienteService para encapsular a comunicação com a API backend, utilizando o HttpClientModule para realizar as requisições HTTP.
+Siga os passos abaixo para configurar o ambiente de desenvolvimento:
 
-FEAT: Desenvolvimento da funcionalidade de listagem de pacientes, conectando o app.component ao PacienteService para buscar e exibir os dados em uma tabela.
+1. **Clone o repositório:**
+   ```bash
+   git clone <URL_DO_REPOSITORIO>
+   cd consultorio-frontend
+   ```
 
-FEAT: Criação de um componente reutilizável (paciente-form) para o formulário de cadastro e edição, utilizando ReactiveFormsModule para validação e gerenciamento dos dados.
+2. **Instale as dependências:**
+   ```bash
+   npm install
+   ```
 
-FIX: Correção de erros de compilação relacionados à importação do PacienteFormComponent no app.component, ajustando o caminho de importação e garantindo a correta integração entre os componentes.
+## ▶️ Como Rodar a Aplicação
+
+Para iniciar o servidor de desenvolvimento:
+
+1. **Execute o comando:**
+   ```bash
+   ng serve
+   ```
+   Ou, alternativamente:
+   ```bash
+   npm start
+   ```
+
+2. **Acesse no navegador:**
+   Abra o navegador e acesse `http://localhost:4200/`. A aplicação redirecionará automaticamente para a tela de login caso não esteja autenticado.
+
+## 🏗️ Estrutura do Projeto
+
+A estrutura principal do código fonte em `src/app` está organizada da seguinte forma:
+
+```
+src/app/
+├── guards/             # Guardas de rota (AuthGuard)
+├── interceptors/       # Interceptadores HTTP (AuthInterceptor)
+├── models/             # Interfaces TypeScript (Auth, Paciente, Dentista, Consulta)
+├── services/           # Serviços de comunicação com API (Auth, Paciente, Dentista, Consulta)
+├── login/              # Componente de Login
+├── paciente-list/      # Listagem de pacientes
+├── paciente-form/      # Formulário de pacientes
+├── dentista-list/      # Listagem de dentistas
+├── dentista-form/      # Formulário de dentistas
+├── consulta-list/      # Listagem de consultas
+├── consulta-form/      # Formulário de agendamento
+├── app.component.*     # Componente raiz (Layout e Navbar)
+├── app.routes.ts       # Configuração de rotas
+└── app.config.ts       # Configuração global (Providers)
+```
+
+## 📄 Licença
+
+Este projeto é destinado a fins de estudo e desenvolvimento.
+
+## 👥 Autores
+
+Desenvolvido como parte do projeto de gestão de consultório odontológico.
