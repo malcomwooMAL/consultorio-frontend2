@@ -1,38 +1,76 @@
-<img width="1503" height="743" alt="image" src="https://github.com/user-attachments/assets/9b42dd29-1759-43a0-b797-58fc96423ffe" />Changelog do Projeto - Consultório Odontológico
-Changelog do Projeto - Consultório Odontológico
-Este documento registra as principais alterações e marcos no desenvolvimento do projeto de gestão de pacientes.
+# Consultório Odontológico - Frontend
 
-Backend - API de Pacientes (Spring Boot)
-08/09/2025
-CHORE: Inicialização do projeto base utilizando o Spring Initializr, com as dependências Spring Web, Data JPA, PostgreSQL Driver e DevTools.
+Interface de gestão de pacientes desenvolvida para um consultório odontológico. Este projeto compõe a camada de **Frontend**, consumindo uma API REST desenvolvida em Spring Boot (backend gerenciado em repositório separado).
 
-CHORE: Configuração da conexão com o banco de dados PostgreSQL no arquivo application.properties.
+O sistema permite o cadastro, listagem, edição e remoção de pacientes, proporcionando uma interface amigável e responsiva para a administração do consultório.
 
-FIX: Ajuste na configuração de autenticação do PostgreSQL (pg_hba.conf) para permitir conexão via senha (scram-sha-256), resolvendo falhas de autenticação em ambiente Linux.
+## 🚀 Tecnologias Utilizadas
 
-FEAT: Estruturação da camada de dados para a entidade Paciente, definindo a classe com seus atributos, utilizando UUID como chave primária e criando a interface PacienteRepository com JpaRepository.
+O projeto foi desenvolvido utilizando as seguintes tecnologias e bibliotecas:
 
-FEAT: Implementação da camada de serviço (PacienteService) para encapsular a lógica de negócio das operações de CRUD.
+- **[Angular 19](https://angular.io/)**: Framework principal para construção da interface.
+- **[TypeScript](https://www.typescriptlang.org/)**: Superset do JavaScript para tipagem estática.
+- **[RxJS](https://rxjs.dev/)**: Biblioteca para programação reativa.
+- **[Angular CLI](https://angular.io/cli)**: Ferramenta de linha de comando para gerenciamento do projeto.
+- **HTML5 & CSS3**: Estruturação e estilização da interface.
 
-FEAT: Exposição dos endpoints REST na camada de controle (PacienteController), mapeando as operações CRUD para os verbos HTTP (GET, POST, PUT, DELETE).
+## 📋 Pré-requisitos
 
-TEST: Validação completa da API REST de Pacientes via Insomnia. Todos os endpoints foram testados e confirmados como operacionais.
+Antes de começar, certifique-se de ter instalado em sua máquina:
 
-09/09/2025
-FIX: Configuração do Cross-Origin Resource Sharing (CORS) no PacienteController para permitir requisições do frontend (http://localhost:4200), solucionando o bloqueio de comunicação entre as aplicações.
+- **[Node.js](https://nodejs.org/)** (Recomendado v18 ou superior)
+- **[NPM](https://www.npmjs.com/)** (Geralmente instalado junto com o Node.js)
+- **Backend API**: A API Spring Boot deve estar em execução para que o frontend consiga buscar e persistir os dados.
 
-Frontend - Interface de Gestão (Angular)
-09/09/2025
-CHORE: Criação da estrutura inicial do projeto frontend com o Angular CLI, utilizando a arquitetura de componentes standalone.
+## 🔧 Instalação
 
-CHORE: Limpeza do app.component padrão e aplicação de uma estrutura de layout e estilos CSS globais.
+Siga os passos abaixo para configurar o ambiente de desenvolvimento:
 
-FEAT: Definição do modelo de dados Paciente no frontend (paciente.model.ts) para garantir a tipagem forte e a consistência com a API.
+1. **Clone o repositório:**
+   ```bash
+   git clone <URL_DO_REPOSITORIO>
+   cd consultorio-frontend
+   ```
 
-FEAT: Implementação do PacienteService para encapsular a comunicação com a API backend, utilizando o HttpClientModule para realizar as requisições HTTP.
+2. **Instale as dependências:**
+   ```bash
+   npm install
+   ```
 
-FEAT: Desenvolvimento da funcionalidade de listagem de pacientes, conectando o app.component ao PacienteService para buscar e exibir os dados em uma tabela.
+## ▶️ Como Rodar a Aplicação
 
-FEAT: Criação de um componente reutilizável (paciente-form) para o formulário de cadastro e edição, utilizando ReactiveFormsModule para validação e gerenciamento dos dados.
+Para iniciar o servidor de desenvolvimento:
 
-FIX: Correção de erros de compilação relacionados à importação do PacienteFormComponent no app.component, ajustando o caminho de importação e garantindo a correta integração entre os componentes.
+1. **Execute o comando:**
+   ```bash
+   ng serve
+   ```
+   Ou, alternativamente:
+   ```bash
+   npm start
+   ```
+
+2. **Acesse no navegador:**
+   Abra o navegador e acesse `http://localhost:4200/`. A aplicação recarregará automaticamente se você alterar qualquer arquivo de origem.
+
+## 🏗️ Estrutura do Projeto
+
+A estrutura principal do código fonte em `src/app` está organizada da seguinte forma:
+
+```
+src/app/
+├── models/             # Definição das interfaces e modelos de dados (ex: Paciente)
+├── services/           # Serviços para comunicação com a API Backend (ex: PacienteService)
+├── paciente-form/      # Componente de formulário para cadastro e edição de pacientes
+├── app.component.*     # Componente raiz e layout principal da aplicação
+├── app.routes.ts       # Configuração das rotas da aplicação
+└── app.config.ts       # Configurações globais do Angular (ex: Providers)
+```
+
+## 📄 Licença
+
+Este projeto é destinado a fins de estudo e desenvolvimento.
+
+## 👥 Autores
+
+Desenvolvido como parte do projeto de gestão de consultório odontológico.
