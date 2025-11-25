@@ -1,63 +1,49 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Paciente } from './models/paciente.model';
-import { PacienteService } from './services/paciente.service';
-import { PacienteFormComponent } from './paciente-form/paciente-form.component';
+import { RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
+import { AuthService } from './services/auth.service';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  // VERIFICAÇÃO CRÍTICA: Certifique-se de que PacienteFormComponent está importado aqui.
-  imports: [CommonModule, PacienteFormComponent],
-  templateUrl: './app.component.html',
-  styleUrl: './app.component.css'
+  imports: [CommonModule, RouterOutlet, RouterLink, RouterLinkActive],
+  template: `
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4" *ngIf="authService.isLoggedIn()">
+      <div class="container">
+        <a class="navbar-brand" routerLink="/">Consultório</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav me-auto">
+            <li class="nav-item">
+              <a class="nav-link" routerLink="/consultas" routerLinkActive="active">Consultas</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" routerLink="/pacientes" routerLinkActive="active">Pacientes</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" routerLink="/dentistas" routerLinkActive="active">Dentistas</a>
+            </li>
+          </ul>
+          <ul class="navbar-nav">
+            <li class="nav-item">
+              <a class="nav-link cursor-pointer" (click)="logout()" style="cursor: pointer;">Sair</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container">
+      <router-outlet></router-outlet>
+    </div>
+  `
 })
-export class AppComponent implements OnInit {
-  pacientes: Paciente[] = [];
-  pacienteSelecionado: Paciente | null = null;
+export class AppComponent {
+  authService = inject(AuthService);
 
-  constructor(private pacienteService: PacienteService) {}
-
-  ngOnInit(): void {
-    this.carregarPacientes();
-  }
-
-  carregarPacientes(): void {
-    this.pacienteService.listarTodos().subscribe(dados => {
-      this.pacientes = dados;
-    });
-  }
-
-  salvarPaciente(paciente: Paciente): void {
-    if (paciente.id) {
-      this.pacienteService.atualizar(paciente.id, paciente).subscribe(() => {
-        this.resetarEstado();
-      });
-    } else {
-      // Remove o ID nulo antes de enviar para o backend
-      const { id, ...pacienteSemId } = paciente;
-      this.pacienteService.cadastrar(pacienteSemId as Omit<Paciente, 'id'>).subscribe(() => {
-        this.resetarEstado();
-      });
-    }
-  }
-
-  editarPaciente(paciente: Paciente): void {
-    // Cria uma cópia para evitar a mutação direta do objeto na lista
-    this.pacienteSelecionado = { ...paciente };
-  }
-
-  deletarPaciente(id: string): void {
-    if (confirm('Tem certeza que deseja excluir este paciente?')) {
-      this.pacienteService.deletar(id).subscribe(() => {
-        this.carregarPacientes();
-      });
-    }
-  }
-
-  private resetarEstado(): void {
-    this.pacienteSelecionado = null;
-    this.carregarPacientes();
+  logout() {
+    this.authService.logout();
   }
 }
-
